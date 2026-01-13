@@ -1,0 +1,19 @@
+services:
+  rss-to-bluesky:
+    build: .
+    container_name: rss-to-bluesky
+    restart: unless-stopped
+    environment:
+      # REQUIRED: Your Bluesky handle (e.g., madshrimps.be or yourname.bsky.social)
+      - BLUESKY_HANDLE=${BLUESKY_HANDLE}
+      # REQUIRED: App password from Bluesky settings (NOT your main password)
+      - BLUESKY_PASSWORD=${BLUESKY_PASSWORD}
+      # RSS feed URL to monitor
+      - RSS_FEED_URL=${RSS_FEED_URL:-https://www.madshrimps.be/news/feed/}
+      # How often to check for new articles (in seconds)
+      - CHECK_INTERVAL=${CHECK_INTERVAL:-300}
+      # Maximum posts per check cycle (to avoid spam)
+      - MAX_POSTS_PER_RUN=${MAX_POSTS_PER_RUN:-3}
+    volumes:
+      # Persist state to track posted articles
+      - ./data:/data
